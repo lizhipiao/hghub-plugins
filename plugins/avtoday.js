@@ -171,18 +171,24 @@ export default function (hg) {
         const episodeId = params && params.episodeId;
         if (!episodeId) fail('INVALID_ARGUMENT', '缺少分集 ID');
         const pageUrl = absUrl(episodeId);
-        const code = (pageUrl.split('/video/')[1] || '').replace(/\/$/, '');
+        const code = (pageUrl.split('/video/')[1] || '')
+          .replace(/[?#].*$/, '')
+          .replace(/\.html?$/i, '')
+          .replace(/\/$/, '');
         if (!code) fail('INVALID_ARGUMENT', '作品编号无效');
         const playerUrl = origin() + '/player?s=' + encodeURIComponent(code);
         const html = await fetchHtml(playerUrl, ctx, { Referer: pageUrl });
-        const m = html.match(/m3u8_url\s+=\s+'(.+)'/);
-        if (!m) fail('UPSTREAM_CHANGED', '未解析到播放地址');
+        const hls = (html.match(/m3u8_url\s*=\s*'([^']+)'/) || [])[1];
+        const mp4 = (html.match(/video_link\s*=\s*'([^']+)'/) || [])[1];
+        const url = hls || mp4;
+        if (!url) fail('UPSTREAM_CHANGED', '未解析到播放地址');
+        const format = /\.m3u8(\?|$)/i.test(url) ? 'hls' : 'progressive';
         return {
           streams: [{
-            url: m[1],
+            url,
             kind: 'media',
-            format: 'hls',
-            headers: { 'User-Agent': UA, Referer: playerUrl + '/' },
+            format,
+            headers: { 'User-Agent': UA, Referer: playerUrl },
           }],
         };
       },
