@@ -7,27 +7,32 @@ export const meta = {
   author: 'community',
   kind: 'source',
   mature: true,
-  linkDomains: ['hanime1.me'],
+  linkDomains: ['hanime1.me', 'hanimeone.me'],
   defaultHeaders: {
-    Referer: 'https://hanime1.me/',
+    Referer: 'https://hanimeone.me/',
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
   },
   timeouts: { read: 20, playback: 30 },
 };
-const SITE = 'https://hanime1.me';
+
+const SITE = 'https://hanimeone.me';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
 export default function (hg) {
   function origin() {
     const cur = hg.endpoint && hg.endpoint.current;
     if (cur && typeof cur.url === 'string' && cur.url) return cur.url.replace(/\/$/, '');
     return SITE;
   }
+
   function headers() {
     return { 'User-Agent': UA, Referer: origin() + '/' };
   }
+
   function fail(code, message, extra) {
     throw new hg.PluginError(code, message, extra);
   }
+
   async function fetchHtml(url, ctx) {
     const res = await hg.http.fetch({
       url,
@@ -41,6 +46,7 @@ export default function (hg) {
     if (!res.ok) fail('UPSTREAM_ERROR', '页面暂时不可用（HTTP ' + res.status + '）');
     return res.data;
   }
+
   function absUrl(href) {
     if (!href) return '';
     if (/^https?:\/\//i.test(href)) return href;
@@ -48,13 +54,16 @@ export default function (hg) {
     const o = origin();
     return href.startsWith('/') ? o + href : o + '/' + href;
   }
+
   function pageOf(cursor) {
     const n = parseInt(cursor || '1', 10);
     return Number.isFinite(n) && n > 0 ? n : 1;
   }
+
   function isWatchLink(href) {
     return /\/watch\?v=\d+/i.test(String(href || ''));
   }
+
   function cardOf(el) {
     const a = el.first('a.video-link') || el.first('a');
     const href = (a && a.attr('href')) || el.attr('href');
@@ -69,11 +78,13 @@ export default function (hg) {
     if (cover && /^https?:\/\//i.test(cover)) item.cover = cover;
     return item;
   }
+
   function parseCards(html) {
     const doc = hg.html.parse(html);
     const items = [];
     const seen = {};
     let nodes = doc.select('.video-item-container');
+    if (!nodes.length) nodes = doc.select('.home-rows-videos-wrapper > a');
     if (!nodes.length) nodes = doc.select('.home-rows-videos-wrapper a.video-link');
     if (!nodes.length) nodes = doc.select('a.video-link');
     for (let i = 0; i < nodes.length; i++) {
@@ -84,6 +95,7 @@ export default function (hg) {
     }
     return items;
   }
+
   async function loadTabs(ctx) {
     const html = await fetchHtml(origin() + '/', ctx);
     const doc = hg.html.parse(html);
@@ -95,15 +107,17 @@ export default function (hg) {
       if (!name || !href) continue;
       if (name.indexOf('新番預告') >= 0 || name.indexOf('H漫畫') >= 0) continue;
       const url = absUrl(href);
-      if (!/^https?:\/\/([a-z0-9-]+\.)?hanime1\.me\//i.test(url)) continue;
+      if (!/^https?:\/\/([a-z0-9-]+\.)?(hanime1\.me|hanimeone\.me)\//i.test(url)) continue;
       items.push({ id: url, label: name });
     }
     return items.length ? items : [{ id: origin() + '/', label: '首页' }];
   }
+
   function guessFormat(url) {
     if (/\.m3u8(\?|$)/i.test(url)) return 'hls';
     return 'progressive';
   }
+
   function collectSources(html) {
     const found = [];
     const re = /<source\b[^>]*>/gi;
@@ -125,14 +139,24 @@ export default function (hg) {
     }
     return found;
   }
+
   return {
-    endpoints: { list() { return [{ id: 'main', label: '主站', url: SITE }]; } },
+    endpoints: {
+      list() {
+        return [
+          { id: 'mirror', label: '镜像 hanimeone.me', url: 'https://hanimeone.me' },
+          { id: 'main', label: '主站 hanime1.me', url: 'https://hanime1.me' },
+        ];
+      },
+    },
+
     home: {
       async getSections(params, ctx) {
         const html = await fetchHtml(origin() + '/', ctx);
         return { items: [{ id: 'latest', title: '最新', layout: 'grid', items: parseCards(html).slice(0, 40) }], next: null };
       },
     },
+
     catalog: {
       async getCategories(params, ctx) {
         return loadTabs(ctx);
@@ -147,6 +171,7 @@ export default function (hg) {
         return { items, next: items.length ? String(page + 1) : null };
       },
     },
+
     search: {
       async search(params, ctx) {
         const q = params && params.query ? String(params.query).trim() : '';
@@ -157,6 +182,7 @@ export default function (hg) {
         return { items, next: items.length ? String(page + 1) : null };
       },
     },
+
     media: {
       async getDetail(params, ctx) {
         const id = params && params.id;
@@ -180,6 +206,7 @@ export default function (hg) {
         if (cover && /^https?:\/\//i.test(cover)) detail.cover = cover;
         return detail;
       },
+
       async resolvePlayback(params, ctx) {
         const episodeId = params && params.episodeId;
         if (!episodeId) fail('INVALID_ARGUMENT', '缺少分集 ID');
