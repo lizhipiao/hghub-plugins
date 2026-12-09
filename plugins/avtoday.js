@@ -1,7 +1,7 @@
 export const meta = {
   id: 'avtoday',
   name: 'avtoday',
-  version: '1.0.1',
+  version: '1.0.2',
   protocol: 1,
   description: 'avtoday：分类、搜索、详情与 HLS 播放。',
   author: 'community',
