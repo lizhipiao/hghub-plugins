@@ -1,7 +1,7 @@
 export const meta = {
   id: 'xhamster',
   name: 'xHamster',
-  version: '1.0.1',
+  version: '1.0.2',
   protocol: 1,
   description: 'xHamster：分类、搜索、详情与多清晰度播放。',
   author: 'community',
@@ -74,19 +74,78 @@ export default function (hg) {
     return Number.isFinite(n) && n > 0 ? n : 1;
   }
 
+  function extractJsonValue(text, key, openCh, closeCh) {
+    const idx = text.indexOf(key);
+    if (idx < 0) return null;
+    const start = text.indexOf(openCh, idx + key.length);
+    if (start < 0) return null;
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    for (let i = start; i < text.length; i++) {
+      const ch = text.charAt(i);
+      if (inStr) {
+        if (esc) { esc = false; continue; }
+        if (ch === '\\') { esc = true; continue; }
+        if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') { inStr = true; continue; }
+      if (ch === openCh) depth += 1;
+      else if (ch === closeCh) {
+        depth -= 1;
+        if (depth === 0) {
+          try { return JSON.parse(text.slice(start, i + 1)); } catch (_) { return null; }
+        }
+      }
+    }
+    return null;
+  }
+
+  function fmtDuration(sec) {
+    const n = parseInt(sec, 10);
+    if (!Number.isFinite(n) || n <= 0) return '';
+    const m = Math.floor(n / 60);
+    const s = n % 60;
+    return m + ':' + (s < 10 ? '0' + s : String(s));
+  }
+
   function parseCards(html) {
+    // 站点把整页列表塞在 "videoThumbProps":[...] 里（46 条左右），
+    // 直接吃 JSON 比解析大堆骨架占位 <div> 稳得多。
+    const arr = extractJsonValue(html, '"videoThumbProps"', '[', ']');
+    if (Array.isArray(arr) && arr.length) {
+      const list = [];
+      for (let i = 0; i < arr.length; i++) {
+        const v = arr[i];
+        if (!v || !v.pageURL || !v.title) continue;
+        const one = { id: pathId(v.pageURL), title: String(v.title).trim(), type: 'movie' };
+        const cover = v.thumbURL || v.imageURL;
+        if (cover) one.cover = absUrl(cover);
+        const dur = fmtDuration(v.duration);
+        if (dur) one.badge = dur;
+        list.push(one);
+      }
+      if (list.length) return list;
+    }
+
     const doc = hg.html.parse(html);
     const items = [];
     const nodes = doc.select('.thumb-list__item');
     for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i].first('a.video-thumb__image-container');
-      const href = a && a.attr('href');
-      const img = nodes[i].first('.thumb-image-container__image');
-      const title = img && img.attr('alt');
-      if (!href || !title) continue;
+      const el = nodes[i];
+      // 标题在 a.video-thumb-info__name（title 属性 + 文本），旧版找的是 img 的 alt
+      const nameEl = el.first('a.video-thumb-info__name') || el.first('a.video-thumb__image-container') || el.first('a');
+      const href = nameEl && nameEl.attr('href');
+      if (!href) continue;
+      const img = el.first('img.thumb-image-container__image') || el.first('img');
+      let title = nameEl ? (nameEl.attr('title') || nameEl.text() || '') : '';
+      title = title.replace(/\s+/g, ' ').trim();
+      if (!title && img) title = String(img.attr('alt') || '').trim();
+      if (!title) continue;
       const cover = img && img.attr('src');
-      const dur = nodes[i].first('.thumb-image-container__duration');
-      const item = { id: pathId(href), title: title.trim(), type: 'movie' };
+      const dur = el.first('.thumb-image-container__duration') || el.first('.thumb-image-container__duration-text');
+      const item = { id: pathId(href), title, type: 'movie' };
       if (cover) item.cover = absUrl(cover);
       if (dur) {
         const note = dur.text().trim();
@@ -128,6 +187,63 @@ export default function (hg) {
   function guessFormat(url) {
     if (/\.m3u8(\?|$)/i.test(url)) return 'hls';
     return 'progressive';
+  }
+
+  // 新版播放页把 m3u8 做成 <link rel="preload" ... _TPL_.h264.mp4.m3u8> 模板，
+  // _TPL_ 由播放器替换成 720p / 1080p 这类清晰度标识。
+  function hlsTemplate(html) {
+    const m = html.match(/https?:\/\/[^"'\s>]*\/media=hls4\/[^"'\s>]*_TPL_[^"'\s>]*\.m3u8/);
+    return m ? m[0] : '';
+  }
+
+  function qualitiesOf(tpl) {
+    const out = [];
+    const multi = tpl.match(/multi=([^/]+)/);
+    if (multi) {
+      const parts = multi[1].split(',');
+      for (let i = 0; i < parts.length; i++) {
+        const q = parts[i].split(':')[1];
+        if (q && out.indexOf(q) < 0) out.push(q);
+      }
+    }
+    return out;
+  }
+
+  function streamsFromTemplate(tpl, pageUrl) {
+    const qs = qualitiesOf(tpl);
+    const list = qs.length ? qs.slice().reverse() : ['1080p', '720p', '480p', '240p'];
+    const streams = [];
+    for (let i = 0; i < list.length && streams.length < 8; i++) {
+      streams.push({
+        url: tpl.split('_TPL_').join(list[i]),
+        kind: 'media',
+        format: 'hls',
+        label: list[i],
+        headers: { 'User-Agent': UA, Referer: pageUrl },
+      });
+    }
+    return streams;
+  }
+
+  function streamsFromSettings(html, pageUrl) {
+    const settings = extractJsonObject(html, 'xplayerSettings');
+    const h264 = settings && settings.sources && settings.sources.standard && settings.sources.standard.h264;
+    if (!Array.isArray(h264) || !h264.length) return [];
+    const streams = [];
+    for (let i = 0; i < h264.length && streams.length < 16; i++) {
+      const one = h264[i];
+      if (!one || !one.url) continue;
+      // 站点新版把 url 加密成 ~250 字符的串，只有明文 http 地址才可用
+      if (!/^https?:\/\//i.test(one.url)) continue;
+      streams.push({
+        url: one.url,
+        kind: 'media',
+        format: guessFormat(one.url),
+        label: String(one.label || one.quality || 'play'),
+        headers: { 'User-Agent': UA, Referer: pageUrl },
+      });
+    }
+    return streams;
   }
 
   return {
@@ -191,20 +307,9 @@ export default function (hg) {
         if (!episodeId) fail('INVALID_ARGUMENT', '缺少分集 ID');
         const pageUrl = absUrl(episodeId);
         const html = await fetchHtml(pageUrl, ctx);
-        const settings = extractJsonObject(html, 'xplayerSettings');
-        const h264 = settings && settings.sources && settings.sources.standard && settings.sources.standard.h264;
-        if (!Array.isArray(h264) || !h264.length) fail('UPSTREAM_CHANGED', '未解析到播放地址');
-        const streams = [];
-        for (let i = 0; i < h264.length && streams.length < 16; i++) {
-          if (!h264[i] || !h264[i].url) continue;
-          streams.push({
-            url: h264[i].url,
-            kind: 'media',
-            format: guessFormat(h264[i].url),
-            label: String(h264[i].label || 'play'),
-            headers: { 'User-Agent': UA, Referer: pageUrl + '/' },
-          });
-        }
+
+        const tpl = hlsTemplate(html);
+        const streams = tpl ? streamsFromTemplate(tpl, pageUrl) : streamsFromSettings(html, pageUrl);
         if (!streams.length) fail('UPSTREAM_CHANGED', '未解析到播放地址');
         return { streams };
       },
