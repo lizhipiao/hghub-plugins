@@ -1,0 +1,104 @@
+{
+    "name":  "HGhub 成人源 · 精选 14",
+    "description":  "7 个自维护（含修复补丁）+ 7 个第三方实测可播源（来自 leohenshuai/hghub-plugins）。相对路径以本文件所在目录解析。",
+    "plugins":  [
+                    {
+                        "id":  "avtoday",
+                        "name":  "avtoday",
+                        "version":  "1.0.2",
+                        "url":  "plugins/avtoday.js",
+                        "description":  "avtoday：分类、搜索、详情与 HLS 播放。"
+                    },
+                    {
+                        "id":  "hanime",
+                        "name":  "Hanime1",
+                        "version":  "1.0.2",
+                        "url":  "plugins/hanime.js",
+                        "description":  "Hanime1：分类、搜索、详情与直链播放。"
+                    },
+                    {
+                        "id":  "xhamster",
+                        "name":  "xHamster",
+                        "version":  "1.0.2",
+                        "url":  "plugins/xhamster.js",
+                        "description":  "xHamster：分类、搜索、详情与多清晰度播放。"
+                    },
+                    {
+                        "id":  "hkdoll",
+                        "name":  "玩偶姐姐",
+                        "version":  "1.0.4",
+                        "url":  "plugins/hkdoll.js",
+                        "description":  "玩偶姐姐：分类、搜索、详情与 XOR 解密播放。"
+                    },
+                    {
+                        "id":  "huangguo",
+                        "name":  "黄果短剧",
+                        "version":  "1.0.0",
+                        "url":  "plugins/huangguo.js",
+                        "description":  "黄果短剧站点源：首页、分类、搜索、详情、HLS 播放与图文。封面走站点公开的 AES-CBC 图片协议。"
+                    },
+                    {
+                        "id":  "madou",
+                        "name":  "麻豆社",
+                        "version":  "1.0.1",
+                        "url":  "plugins/madou.js",
+                        "description":  "麻豆社：分类、搜索、详情与 HLS 播放。"
+                    },
+                    {
+                        "id":  "pornhub",
+                        "name":  "Pornhub",
+                        "version":  "1.0.1",
+                        "url":  "plugins/pornhub.js",
+                        "description":  "Pornhub：分类、搜索、详情与 HLS 播放。"
+                    },
+                    {
+                        "id":  "j18",
+                        "name":  "18J.TV",
+                        "version":  "1.0.1",
+                        "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/j18.js",
+                        "description":  "18J.TV（18j.tv）：分类（运行时从 /label/sort/ 解析，内置兜底）、搜索、短剧多集、HLS 播放。"
+                    },
+                    {
+                        "id":  "tangxin",
+                        "name":  "糖心Vlog",
+                        "version":  "1.0.1",
+                        "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/tangxin.js",
+                        "description":  "糖心Vlog（tangxinvlog.pro）：全部作品 / 博主 / 题材标签分类，站内搜索（基于站点 search-index.json），HLS(AES-128) 播放。"
+                    },
+                    {
+                        "id":  "porna91",
+                        "name":  "91Porna",
+                        "version":  "1.0.3",
+                        "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/porna91.js",
+                        "description":  "91Porna（91porna.com）：12 个榜单分类、搜索、详情与 HLS 播放（播放接口 + CDN 鉴权头）。"
+                    },
+                    {
+                        "id":  "pornlulu",
+                        "name":  "撸撸视频 Pornlulu",
+                        "version":  "1.0.2",
+                        "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/pornlulu.js",
+                        "description":  "Pornlulu（撸撸）：首页、分类、排行、搜索、详情与 HLS 播放。站点前置 CDNLah「工作量验证」（SHA-256 PoW），插件内自动求解并缓存通行 Cookie。"
+                    },
+                    {
+                        "id":  "porny",
+                        "name":  "91Porny（九色）",
+                        "version":  "1.0.1",
+                        "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/porny.js",
+                        "description":  "91Porny / 九色（91porny.com）：14 个榜单分类、搜索、详情与 HLS 播放。"
+                    },
+                    {
+                        "id":  "mrds",
+                        "name":  "每日大赛",
+                        "version":  "1.0.3",
+                        "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/mrds.js",
+                        "description":  "每日大赛（mrds.com，吃瓜站，含多条镜像线路可切换）：15 个栏目、搜索、详情与 HLS 播放。"
+                    },
+                    {
+                        "id":  "avjb",
+                        "name":  "AVJB",
+                        "version":  "1.0.1",
+                        "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/avjb.js",
+                        "description":  "AVJB（avjb.com）：分类（运行时从站点分类页解析）、搜索、免费视频 HLS 播放。会员/金币/VIP 内容游客无法播放，已在列表中过滤。"
+                    }
+                ]
+}
