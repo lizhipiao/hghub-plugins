@@ -106,6 +106,27 @@
                         "version":  "1.0.0",
                         "url":  "plugins/xingba.js",
                         "description":  "杏吧原创：采集接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "cm91",
+                        "name":  "91传媒合集",
+                        "version":  "1.0.0",
+                        "url":  "plugins/cm91.js",
+                        "description":  "91传媒合集：采集接口版（麻豆/91/天美/蜜桃/海角等传媒内容）。"
+                    },
+                    {
+                        "id":  "dnaizi",
+                        "name":  "Danaizi 资源",
+                        "version":  "1.0.0",
+                        "url":  "plugins/dnaizi.js",
+                        "description":  "Danaizi 资源站：采集接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "lsbzy",
+                        "name":  "LS 资源",
+                        "version":  "1.0.0",
+                        "url":  "plugins/lsbzy.js",
+                        "description":  "LS 资源站：采集接口版（分类、搜索、详情与 HLS 播放）。"
                     }
                 ]
 }
