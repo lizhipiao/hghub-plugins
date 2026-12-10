@@ -1,7 +1,7 @@
 export const meta = {
   id: 'hkdoll',
   name: '玩偶姐姐',
-  version: '1.0.1',
+  version: '1.0.2',
   protocol: 1,
   description: '玩偶姐姐：分类、搜索、详情与 XOR 解密播放。',
   author: 'community',
@@ -87,6 +87,33 @@ export default function (hg) {
     return json.stream;
   }
 
+  // 站点 CDN（t33.cdn2020.com）上部分文件会返回 504，
+  // 播放前先轻量探测一下，5xx 重试两次，仍失败就给出明确提示而不是让播放器干等。
+  async function probeStream(url, ctx) {
+    let last = '';
+    for (let i = 0; i < 2; i++) {
+      try {
+        const res = await hg.http.fetch({
+          url,
+          method: 'GET',
+          headers: headers(),
+          responseType: 'text',
+          timeoutMs: 6000,
+          retry: 0,
+          maxBytes: 4096,
+          signal: ctx && ctx.signal,
+        });
+        if (res.ok || res.status === 200 || res.status === 206) return '';
+        last = 'HTTP ' + res.status;
+        if (res.status >= 400 && res.status < 500) return last;
+      } catch (e) {
+        const msg = (e && e.message) ? String(e.message) : '';
+        last = /timeout|timed out|超时/i.test(msg) ? 'CDN 无响应' : (msg || '网络错误');
+      }
+    }
+    return last || '请求失败';
+  }
+
   function parseCards(html) {
     const doc = hg.html.parse(html);
     const items = [];
@@ -119,7 +146,10 @@ export default function (hg) {
       const name = links[i].text().trim();
       const href = links[i].attr('href');
       if (!name || !href || name.indexOf('亚洲成人视频') >= 0) continue;
-      items.push({ id: absUrl(href), label: name });
+      const full = absUrl(href);
+      // 只收本站分类，过滤"老湿鸡"这类跳到外站的广告频道
+      if (!/^https?:\/\/[^/]*hongkongdollvideo\.com\//i.test(full)) continue;
+      items.push({ id: full, label: name });
     }
     return items.length ? items : [{ id: origin() + '/', label: '首页' }];
   }
@@ -198,6 +228,8 @@ export default function (hg) {
         if (!embedUrl) fail('UPSTREAM_CHANGED', '未找到播放嵌入地址');
         const playUrl = getPlayUrl(embedUrl);
         if (!playUrl) fail('UPSTREAM_CHANGED', '播放地址解密失败');
+        const bad = await probeStream(playUrl, ctx);
+        if (bad) fail('UPSTREAM_ERROR', '该视频的源文件暂不可用（' + bad + '），换一个视频试试');
         return {
           streams: [{
             url: playUrl,
