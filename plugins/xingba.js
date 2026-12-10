@@ -1,22 +1,22 @@
 export const meta = {
   id: 'xingba',
   name: '杏吧原创',
-  version: '1.0.1',
+  version: '1.0.2',
   protocol: 1,
   description: '杏吧原创：采集接口版（分类、搜索、详情与 HLS 播放）。',
   author: 'community',
   kind: 'source',
   mature: true,
-  linkDomains: ['xingba111.com'],
+  linkDomains: ['xingba222.com'],
   defaultHeaders: {
-    Referer: 'https://xingba111.com/',
+    Referer: 'https://xingba222.com/',
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
   },
   timeouts: { read: 20, playback: 30 },
   allowInsecureHttp: true,
 };
 
-const SITE = 'https://xingba111.com';
+const SITE = 'https://xingba222.com';
 const API = '/api.php/provide/vod/';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
