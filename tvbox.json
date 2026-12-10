@@ -1,0 +1,166 @@
+{
+    "sites":  [
+                  {
+                      "key":  "xingba",
+                      "name":  "杏吧原创",
+                      "type":  1,
+                      "api":  "https://xingba111.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "cm91",
+                      "name":  "91传媒合集",
+                      "type":  1,
+                      "api":  "https://91md.me/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "dnaizi",
+                      "name":  "Danaizi 资源",
+                      "type":  1,
+                      "api":  "https://apidanaizi.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "lsbzy",
+                      "name":  "LS 资源",
+                      "type":  1,
+                      "api":  "https://apilsbzy1.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "lbapi9",
+                      "name":  "LB资源",
+                      "type":  1,
+                      "api":  "https://lbapi9.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "shayu",
+                      "name":  "鲨鱼资源",
+                      "type":  1,
+                      "api":  "https://shayuapi.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "slapibf",
+                      "name":  "SL资源",
+                      "type":  1,
+                      "api":  "https://beiyong.slapibf.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "fh9",
+                      "name":  "烽火资源",
+                      "type":  1,
+                      "api":  "http://fhapi9.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "apilj",
+                      "name":  "LJ资源",
+                      "type":  1,
+                      "api":  "https://apilj.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "aosika",
+                      "name":  "奥斯卡资源",
+                      "type":  1,
+                      "api":  "https://aosikazy.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "api155",
+                      "name":  "155资源",
+                      "type":  1,
+                      "api":  "https://155api.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "naixx",
+                      "name":  "奶昔资源",
+                      "type":  1,
+                      "api":  "https://Naixxzy.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "thzy1",
+                      "name":  "桃花资源",
+                      "type":  1,
+                      "api":  "https://thzy1.me/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "jkun",
+                      "name":  "JK资源",
+                      "type":  1,
+                      "api":  "https://jkunzyapi.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "heiliao",
+                      "name":  "黑料资源",
+                      "type":  1,
+                      "api":  "https://www.heiliaozyapi.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "jingpinx",
+                      "name":  "精品资源",
+                      "type":  1,
+                      "api":  "https://www.jingpinx.com/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "douapi",
+                      "name":  "豆资源",
+                      "type":  1,
+                      "api":  "https://api.douapi.cc/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  },
+                  {
+                      "key":  "ddapi",
+                      "name":  "DD资源",
+                      "type":  1,
+                      "api":  "https://api.ddapi.cc/api.php/provide/vod/",
+                      "searchable":  1,
+                      "quickSearch":  1,
+                      "filterable":  0
+                  }
+              ]
+}
