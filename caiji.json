@@ -1,0 +1,132 @@
+{
+    "name":  "采集站合集 · 18",
+    "description":  "MacCMS/苹果CMS 采集站（同一套接口规范），全部实测可播。相对路径以本文件所在目录解析。",
+    "plugins":  [
+                    {
+                        "id":  "xingba",
+                        "name":  "杏吧原创",
+                        "version":  "1.0.1",
+                        "url":  "plugins/xingba.js",
+                        "description":  "杏吧原创：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "cm91",
+                        "name":  "91传媒合集",
+                        "version":  "1.0.1",
+                        "url":  "plugins/cm91.js",
+                        "description":  "91传媒合集：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "dnaizi",
+                        "name":  "Danaizi 资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/dnaizi.js",
+                        "description":  "Danaizi 资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "lsbzy",
+                        "name":  "LS 资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/lsbzy.js",
+                        "description":  "LS 资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "lbapi9",
+                        "name":  "LB资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/lbapi9.js",
+                        "description":  "LB资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "shayu",
+                        "name":  "鲨鱼资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/shayu.js",
+                        "description":  "鲨鱼资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "slapibf",
+                        "name":  "SL资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/slapibf.js",
+                        "description":  "SL资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "fh9",
+                        "name":  "烽火资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/fh9.js",
+                        "description":  "烽火资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "apilj",
+                        "name":  "LJ资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/apilj.js",
+                        "description":  "LJ资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "aosika",
+                        "name":  "奥斯卡资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/aosika.js",
+                        "description":  "奥斯卡资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "api155",
+                        "name":  "155资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/api155.js",
+                        "description":  "155资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "naixx",
+                        "name":  "奶昔资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/naixx.js",
+                        "description":  "奶昔资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "thzy1",
+                        "name":  "桃花资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/thzy1.js",
+                        "description":  "桃花资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "jkun",
+                        "name":  "JK资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/jkun.js",
+                        "description":  "JK资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "heiliao",
+                        "name":  "黑料资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/heiliao.js",
+                        "description":  "黑料资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "jingpinx",
+                        "name":  "精品资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/jingpinx.js",
+                        "description":  "精品资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "douapi",
+                        "name":  "豆资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/douapi.js",
+                        "description":  "豆资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    },
+                    {
+                        "id":  "ddapi",
+                        "name":  "DD资源",
+                        "version":  "1.0.1",
+                        "url":  "plugins/ddapi.js",
+                        "description":  "DD资源：采集站接口版（分类、搜索、详情与 HLS 播放）。"
+                    }
+                ]
+}
