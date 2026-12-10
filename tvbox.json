@@ -1,4 +1,43 @@
 {
+    "doh":  [
+                {
+                    "name":  "Google",
+                    "url":  "https://dns.google/dns-query",
+                    "ips":  [
+                                "8.8.8.8",
+                                "8.8.4.4"
+                            ]
+                },
+                {
+                    "name":  "Cloudflare",
+                    "url":  "https://cloudflare-dns.com/dns-query",
+                    "ips":  [
+                                "1.1.1.1",
+                                "1.0.0.1"
+                            ]
+                }
+            ],
+    "spider":  "",
+    "wallpaper":  "",
+    "ads":  [
+
+            ],
+    "rules":  [
+
+              ],
+    "flags":  [
+                  "youku",
+                  "qq",
+                  "iqiyi",
+                  "qiyi",
+                  "letv",
+                  "sohu",
+                  "tudou",
+                  "pptv",
+                  "mgtv",
+                  "wasu",
+                  "bilibili"
+              ],
     "sites":  [
                   {
                       "key":  "xingba",
@@ -162,5 +201,11 @@
                       "quickSearch":  1,
                       "filterable":  0
                   }
-              ]
+              ],
+    "lives":  [
+
+              ],
+    "parses":  [
+
+               ]
 }
