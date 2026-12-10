@@ -19,7 +19,7 @@
                     {
                         "id":  "hkdoll",
                         "name":  "玩偶姐姐",
-                        "version":  "1.0.1",
+                        "version":  "1.0.2",
                         "url":  "plugins/hkdoll.js",
                         "description":  "玩偶姐姐：分类、搜索、详情与 XOR 解密播放。"
                     },
