@@ -1,7 +1,7 @@
 export const meta = {
   id: 'hkdoll',
   name: '玩偶姐姐',
-  version: '1.0.3',
+  version: '1.0.4',
   protocol: 1,
   description: '玩偶姐姐：分类、搜索、详情与 XOR 解密播放。',
   author: 'community',
@@ -13,6 +13,7 @@ export const meta = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
   },
   timeouts: { read: 20, playback: 30 },
+  allowInsecureHttp: true,
 };
 
 const SITE = 'https://hongkongdollvideo.com';
@@ -85,6 +86,26 @@ export default function (hg) {
     const body = token.slice(0, -10);
     const json = JSON.parse(xorHex(body, xorKey));
     return json.stream;
+  }
+
+  // 站点 CDN 的 https 通道不稳定：同一路径 https 可能 504/证书过期，http 反而 200。
+  // 所以播放前用一次轻量探测（64KB 上限，足够放 m3u8），https 不同就换 http。
+  async function probeOk(url, ctx) {
+    try {
+      const res = await hg.http.fetch({
+        url,
+        method: 'GET',
+        headers: headers(),
+        responseType: 'text',
+        timeoutMs: 5000,
+        retry: 0,
+        maxBytes: 65536,
+        signal: ctx && ctx.signal,
+      });
+      return !!(res && (res.ok || res.status === 200 || res.status === 206));
+    } catch (e) {
+      return false;
+    }
   }
 
   function parseCards(html) {
@@ -201,11 +222,19 @@ export default function (hg) {
         if (!embedUrl) fail('UPSTREAM_CHANGED', '未找到播放嵌入地址');
         const playUrl = getPlayUrl(embedUrl);
         if (!playUrl) fail('UPSTREAM_CHANGED', '播放地址解密失败');
+        let finalUrl = playUrl;
+        if (/^https:/i.test(playUrl)) {
+          const httpsOk = await probeOk(playUrl, ctx);
+          if (!httpsOk) {
+            const httpUrl = playUrl.replace(/^https:/i, 'http:');
+            if (await probeOk(httpUrl, ctx)) finalUrl = httpUrl;
+          }
+        }
         return {
           streams: [{
-            url: playUrl,
+            url: finalUrl,
             kind: 'media',
-            format: guessFormat(playUrl),
+            format: guessFormat(finalUrl),
             headers: headers(),
           }],
         };
