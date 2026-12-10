@@ -5,7 +5,7 @@
                     {
                         "id":  "xingba",
                         "name":  "杏吧原创",
-                        "version":  "1.0.1",
+                        "version":  "1.0.2",
                         "url":  "plugins/xingba.js",
                         "description":  "杏吧原创：采集站接口版（分类、搜索、详情与 HLS 播放）。"
                     },
