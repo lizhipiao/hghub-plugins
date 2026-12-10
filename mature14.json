@@ -99,6 +99,13 @@
                         "version":  "1.0.1",
                         "url":  "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/plugins/avjb.js",
                         "description":  "AVJB（avjb.com）：分类（运行时从站点分类页解析）、搜索、免费视频 HLS 播放。会员/金币/VIP 内容游客无法播放，已在列表中过滤。"
+                    },
+                    {
+                        "id":  "xingba",
+                        "name":  "杏吧原创",
+                        "version":  "1.0.0",
+                        "url":  "plugins/xingba.js",
+                        "description":  "杏吧原创：采集接口版（分类、搜索、详情与 HLS 播放）。"
                     }
                 ]
 }
