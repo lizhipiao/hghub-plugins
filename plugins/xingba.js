@@ -1,7 +1,7 @@
 export const meta = {
   id: 'xingba',
   name: '杏吧原创',
-  version: '1.0.0',
+  version: '1.0.1',
   protocol: 1,
   description: '杏吧原创：采集接口版（分类、搜索、详情与 HLS 播放）。',
   author: 'community',
@@ -164,7 +164,13 @@ export default function (hg) {
         const q = params && params.query ? String(params.query).trim() : '';
         if (!q) return { items: [], next: null };
         const page = pageOf(params && params.cursor);
-        const data = await apiGet({ ac: 'videolist', wd: q, pg: page }, ctx);
+        let data;
+        try {
+          data = await apiGet({ ac: 'videolist', wd: q, pg: page }, ctx);
+        } catch (e) {
+          // 有些采集站不支持搜索（接口直接返回 "err not serarch"），当作无结果处理
+          return { items: [], next: null };
+        }
         const items = toItems(data);
         const next = page < (data.pagecount || 0) ? String(page + 1) : null;
         return { items, next };
